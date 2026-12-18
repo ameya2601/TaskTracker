@@ -919,36 +919,6 @@ thead th[data-col-key]:active { cursor: grabbing; }
             <span id="kpiFilterLabel"></span>
             <button onclick="filterByStatus(null)" style="background:none; border:none; cursor:pointer; color:#2a5298; font-size:.82rem; line-height:1; padding:0 0 0 2px;" title="Clear filter">&times;</button>
         </span>
-        <div style="position:relative; display:inline-block; margin-left:auto;">
-            <button onclick="toggleJiraMenu(event)" id="jiraMenuBtn"
-                    style="display:inline-flex; align-items:center; gap:6px; background:#0052cc; color:#fff;
-                           border:none; border-radius:8px; padding:6px 14px; font-size:.82rem; font-weight:600;
-                           cursor:pointer; white-space:nowrap; transition:background .15s;"
-                    onmouseover="this.style.background='#0065ff'" onmouseout="this.style.background='#0052cc'">
-                <i class="bi bi-ticket-fill"></i> Create Jira Ticket
-            </button>
-            <div id="jiraMenu" style="display:none; position:absolute; top:calc(100% + 6px); right:0; z-index:700;
-                 background:#fff; border-radius:10px; box-shadow:0 8px 28px rgba(0,0,0,.18);
-                 border:1px solid #e4e8f0; min-width:220px; overflow:hidden;">
-                <div style="padding:8px 12px 6px; font-size:.72rem; font-weight:700; color:#888; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid #f0f2f8;">
-                    <i class="bi bi-ticket-fill" style="color:#0052cc; margin-right:4px;"></i>Jira Boards
-                </div>
-                <a href="https://rubrik.atlassian.net/jira/software/c/projects/ITD26/boards/2384"
-                   target="_blank" rel="noopener noreferrer" onclick="closeJiraMenu()"
-                   style="display:flex; align-items:center; gap:8px; padding:10px 14px; font-size:.83rem;
-                          font-weight:600; color:#0052cc; text-decoration:none;"
-                   onmouseover="this.style.background='#f0f4ff'" onmouseout="this.style.background=''">
-                    <i class="bi bi-signpost-fill"></i> Road Map CR
-                </a>
-                <a href="https://rubrik.atlassian.net/jira/software/c/projects/ITD26/boards/7736"
-                   target="_blank" rel="noopener noreferrer" onclick="closeJiraMenu()"
-                   style="display:flex; align-items:center; gap:8px; padding:10px 14px; font-size:.83rem;
-                          font-weight:600; color:#0052cc; text-decoration:none; border-top:1px solid #f0f2f8;"
-                   onmouseover="this.style.background='#f0f4ff'" onmouseout="this.style.background=''">
-                    <i class="bi bi-diagram-3-fill"></i> Road Map Project Ticket
-                </a>
-            </div>
-        </div>
     </div>
 
     <!-- Table -->
@@ -4940,18 +4910,6 @@ function checkDueReminders() {
         if (badge) badge.style.display = 'none';
         if (bell)  bell.classList.remove('ringing');
     }
-}
-
-function toggleJiraMenu(e) {
-    e.stopPropagation();
-    const m = document.getElementById('jiraMenu');
-    const open = m.style.display === 'none';
-    m.style.display = open ? 'block' : 'none';
-    if (open) document.addEventListener('click', closeJiraMenu, { once: true });
-}
-function closeJiraMenu() {
-    const m = document.getElementById('jiraMenu');
-    if (m) m.style.display = 'none';
 }
 
 function toggleReminderPanel() {
